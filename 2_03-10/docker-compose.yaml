@@ -9,11 +9,7 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=postgres
-    restart: unless-stopped
-    depends_on:
-      - redis
-      - postgres
-
+      - REQUEST_ORIGIN=http://localhost:8000
   frontend:
     image: mluukkai/example-frontend
     ports:
@@ -36,3 +32,7 @@ services:
       - 8000:80
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - frontend
