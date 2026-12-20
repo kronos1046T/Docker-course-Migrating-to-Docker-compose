@@ -1,0 +1,9 @@
+services:
+  backend:
+    image: mluukkai/example-backend
+    ports:
+      - 8080:8080
+  frontend:
+    image: mluukkai/example-frontend
+    ports:
+      - 5000:5000
