@@ -3,7 +3,16 @@ services:
     image: mluukkai/example-backend
     ports:
       - 8080:8080
+    environment:
+      - REDIS_HOST=redis
+    restart: unless-stopped
+    depends_on:
+      - redis
+
   frontend:
     image: mluukkai/example-frontend
     ports:
       - 5000:5000
+
+  redis:
+    image: redis:alpine
